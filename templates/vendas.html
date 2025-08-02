@@ -1,0 +1,67 @@
+{% extends "base.html" %}
+
+{% block title %}Vendas - Sistema de Gestão{% endblock %}
+
+{% block content %}
+<div class="row">
+    <div class="col-12 d-flex justify-content-between align-items-center mb-4">
+        <h2>
+            <i class="fas fa-shopping-cart me-2"></i>
+            Vendas
+        </h2>
+        <a href="{{ url_for('adicionar_venda') }}" class="btn btn-primary">
+            <i class="fas fa-plus me-2"></i>
+            Registrar Venda
+        </a>
+    </div>
+</div>
+
+<div class="card">
+    <div class="card-header">
+        <h5 class="mb-0">
+            <i class="fas fa-list me-2"></i>
+            Histórico de Vendas
+        </h5>
+    </div>
+    <div class="card-body">
+        {% if vendas %}
+            <div class="table-responsive">
+                <table class="table table-hover">
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Marmita</th>
+                            <th>Quantidade</th>
+                            <th>Preço Unit.</th>
+                            <th>Total</th>
+                            <th>Data</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for venda in vendas %}
+                        <tr>
+                            <td>{{ venda.id }}</td>
+                            <td>{{ venda.produto.nome }}</td>
+                            <td>{{ venda.quantidade }}</td>
+                            <td>R$ {{ "%.2f"|format(venda.preco_unitario) }}</td>
+                            <td>R$ {{ "%.2f"|format(venda.quantidade * venda.preco_unitario) }}</td>
+                            <td>{{ venda.data_venda.strftime('%d/%m/%Y %H:%M') }}</td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        {% else %}
+            <div class="text-center py-5">
+                <i class="fas fa-shopping-cart fa-3x text-muted mb-3"></i>
+                <h5 class="text-muted">Nenhuma venda registrada</h5>
+                <p class="text-muted">Comece registrando sua primeira venda!</p>
+                <a href="{{ url_for('adicionar_venda') }}" class="btn btn-primary">
+                    <i class="fas fa-plus me-2"></i>
+                    Registrar Venda
+                </a>
+            </div>
+        {% endif %}
+    </div>
+</div>
+{% endblock %} 

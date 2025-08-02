@@ -1,0 +1,71 @@
+🎯 SISTEMA MARMITARIA - LEIA PRIMEIRO!
+
+========================================
+
+📋 O QUE VOCÊ PRECISA FAZER:
+
+1. PRIMEIRO: Verificar se o Python está funcionando
+   - Dê duplo clique em: verificar_python.bat
+   - Se der erro, continue para o passo 2
+
+2. SE NÃO TEM PYTHON INSTALADO:
+   - Leia: INSTALAR_PYTHON.md
+   - Siga as instruções passo a passo
+   - Depois volte aqui
+
+3. SE JÁ TEM PYTHON OU APÓS INSTALAR:
+   - Dê duplo clique em: instalar_sistema.bat
+   - Aguarde a instalação terminar
+   - O sistema abrirá automaticamente
+
+3. PRÓXIMAS VEZES:
+   - Dê duplo clique em: executar_sistema.bat
+   - Abra o navegador em: http://localhost:5000
+
+========================================
+
+📁 ARQUIVOS IMPORTANTES:
+
+✅ LEIA_PRIMEIRO.txt (este arquivo)
+✅ verificar_python.bat (verificar se Python funciona)
+✅ INSTALAR_PYTHON.md (se não tem Python)
+✅ instalar_sistema.bat (primeira instalação)
+✅ executar_sistema.bat (próximas vezes)
+✅ SOLUCAO_PROBLEMAS.md (resolver erros)
+✅ GUIA_INSTALACAO.md (guia completo)
+✅ INSTRUCOES_RAPIDAS.txt (resumo)
+
+========================================
+
+🚀 FUNCIONALIDADES DO SISTEMA:
+
+- Dashboard com visão geral do negócio
+- Cadastro e gerenciamento de marmitas
+- Controle de vendas com estoque automático
+- Controle de compras e reposição
+- Relatórios e estatísticas
+- Cálculo automático de lucros
+- Interface moderna e responsiva
+
+========================================
+
+💡 DICAS IMPORTANTES:
+
+- Mantenha a janela do sistema aberta
+- Faça backup regular da pasta
+- Não delete a pasta "instance" (contém os dados)
+- Para parar o sistema: Ctrl+C
+
+========================================
+
+📞 PRECISA DE AJUDA?
+
+Se encontrar problemas:
+1. Execute: verificar_python.bat
+2. Leia: SOLUCAO_PROBLEMAS.md
+3. Verifique se seguiu todos os passos
+4. Entre em contato para suporte
+
+========================================
+
+🎉 SISTEMA PRONTO PARA OTIMIZAR SEU NEGÓCIO! 

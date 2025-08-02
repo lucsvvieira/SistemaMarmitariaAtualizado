@@ -1,0 +1,193 @@
+{% extends "base.html" %}
+
+{% block title %}Dashboard - Sistema de Gestão{% endblock %}
+
+{% block content %}
+<div class="row">
+    <div class="col-12">
+        <h2 class="mb-4">
+            <i class="fas fa-tachometer-alt me-2"></i>
+            Dashboard
+        </h2>
+    </div>
+</div>
+
+<!-- Cards de Estatísticas -->
+<div class="row mb-4">
+    <div class="col-md-3">
+        <div class="stats-card">
+            <div class="d-flex justify-content-between">
+                <div>
+                    <h3 class="mb-0">{{ total_produtos }}</h3>
+                    <p class="mb-0">Total de Produtos</p>
+                </div>
+                <div class="align-self-center">
+                    <i class="fas fa-utensils fa-2x"></i>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <div class="col-md-3">
+        <div class="stats-card">
+            <div class="d-flex justify-content-between">
+                <div>
+                    <h3 class="mb-0">R$ {{ "%.2f"|format(valor_estoque) }}</h3>
+                    <p class="mb-0">Valor em Estoque</p>
+                </div>
+                <div class="align-self-center">
+                    <i class="fas fa-warehouse fa-2x"></i>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <div class="col-md-3">
+        <div class="stats-card">
+            <div class="d-flex justify-content-between">
+                <div>
+                    <h3 class="mb-0">R$ {{ "%.2f"|format(total_vendas_hoje) }}</h3>
+                    <p class="mb-0">Vendas Hoje</p>
+                </div>
+                <div class="align-self-center">
+                    <i class="fas fa-shopping-cart fa-2x"></i>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <div class="col-md-3">
+        <div class="stats-card">
+            <div class="d-flex justify-content-between">
+                <div>
+                    <h3 class="mb-0">R$ {{ "%.2f"|format(lucro_hoje) }}</h3>
+                    <p class="mb-0">Lucro Hoje</p>
+                </div>
+                <div class="align-self-center">
+                    <i class="fas fa-chart-line fa-2x"></i>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Produtos com Baixo Estoque -->
+<div class="row">
+    <div class="col-md-6">
+        <div class="card">
+            <div class="card-header">
+                <h5 class="mb-0">
+                    <i class="fas fa-exclamation-triangle me-2"></i>
+                    Produtos com Baixo Estoque
+                </h5>
+            </div>
+            <div class="card-body">
+                {% if produtos_baixo_estoque %}
+                    <div class="table-responsive">
+                        <table class="table table-hover">
+                            <thead>
+                                <tr>
+                                    <th>Produto</th>
+                                    <th>Disponível</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                {% for produto in produtos_baixo_estoque %}
+                                <tr>
+                                    <td>{{ produto.nome }}</td>
+                                    <td>
+                                        <span class="badge bg-warning">{{ produto.quantidade_estoque }}</span>
+                                    </td>
+                                </tr>
+                                {% endfor %}
+                            </tbody>
+                        </table>
+                    </div>
+                {% else %}
+                    <p class="text-muted text-center">Nenhum produto com baixo estoque!</p>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+    
+    <div class="col-md-6">
+        <div class="card">
+            <div class="card-header">
+                <h5 class="mb-0">
+                    <i class="fas fa-lightning-bolt me-2"></i>
+                    Ações Rápidas
+                </h5>
+            </div>
+            <div class="card-body">
+                <div class="d-grid gap-2">
+                    <a href="{{ url_for('adicionar_produto') }}" class="btn btn-primary">
+                        <i class="fas fa-plus me-2"></i>
+                        Adicionar Produto
+                    </a>
+                    <a href="{{ url_for('adicionar_venda') }}" class="btn btn-success">
+                        <i class="fas fa-shopping-cart me-2"></i>
+                        Registrar Venda
+                    </a>
+                    <a href="{{ url_for('adicionar_compra') }}" class="btn btn-info">
+                        <i class="fas fa-truck me-2"></i>
+                        Registrar Compra
+                    </a>
+                    <a href="{{ url_for('relatorios') }}" class="btn btn-warning">
+                        <i class="fas fa-chart-bar me-2"></i>
+                        Ver Relatórios
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Gráfico de Vendas (se houver dados) -->
+{% if total_vendas_hoje > 0 %}
+<div class="row mt-4">
+    <div class="col-12">
+        <div class="card">
+            <div class="card-header">
+                <h5 class="mb-0">
+                    <i class="fas fa-chart-area me-2"></i>
+                    Vendas de Hoje
+                </h5>
+            </div>
+            <div class="card-body">
+                <canvas id="vendasChart" width="400" height="200"></canvas>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+const ctx = document.getElementById('vendasChart').getContext('2d');
+const vendasChart = new Chart(ctx, {
+    type: 'doughnut',
+    data: {
+        labels: ['Vendas', 'Lucro'],
+        datasets: [{
+            data: [{{ total_vendas_hoje }}, {{ lucro_hoje }}],
+            backgroundColor: [
+                'rgba(102, 126, 234, 0.8)',
+                'rgba(118, 75, 162, 0.8)'
+            ],
+            borderColor: [
+                'rgba(102, 126, 234, 1)',
+                'rgba(118, 75, 162, 1)'
+            ],
+            borderWidth: 2
+        }]
+    },
+    options: {
+        responsive: true,
+        plugins: {
+            legend: {
+                position: 'bottom',
+            }
+        }
+    }
+});
+</script>
+{% endif %}
+{% endblock %} 

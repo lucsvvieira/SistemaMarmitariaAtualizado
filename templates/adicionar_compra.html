@@ -1,0 +1,106 @@
+{% extends "base.html" %}
+
+{% block title %}Registrar Compra - Sistema de Gestão{% endblock %}
+
+{% block content %}
+<div class="row">
+    <div class="col-12">
+        <h2 class="mb-4">
+            <i class="fas fa-plus me-2"></i>
+            Registrar Compra
+        </h2>
+    </div>
+</div>
+
+<div class="row justify-content-center">
+    <div class="col-md-8">
+        <div class="card">
+            <div class="card-header">
+                <h5 class="mb-0">
+                    <i class="fas fa-truck me-2"></i>
+                    Informações da Compra
+                </h5>
+            </div>
+            <div class="card-body">
+                <form method="POST">
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            <label for="produto_id" class="form-label">Marmita *</label>
+                            <select class="form-select" id="produto_id" name="produto_id" required>
+                                <option value="">Selecione uma marmita</option>
+                                {% for produto in produtos %}
+                                <option value="{{ produto.id }}" data-preco="{{ produto.preco_custo }}">
+                                    {{ produto.nome }} - Estoque atual: {{ produto.quantidade_estoque }}
+                                </option>
+                                {% endfor %}
+                            </select>
+                        </div>
+                        
+                        <div class="col-md-6 mb-3">
+                            <label for="quantidade" class="form-label">Quantidade *</label>
+                            <input type="number" class="form-control" id="quantidade" name="quantidade" 
+                                   min="1" required>
+                        </div>
+                    </div>
+                    
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            <label for="preco_unitario" class="form-label">Preço Unitário (R$) *</label>
+                            <input type="number" class="form-control" id="preco_unitario" name="preco_unitario" 
+                                   step="0.01" min="0" required>
+                        </div>
+                        
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label">Total</label>
+                            <input type="text" class="form-control" id="total" readonly>
+                        </div>
+                    </div>
+                    
+                    <div class="row">
+                        <div class="col-12">
+                            <div class="alert alert-info">
+                                <i class="fas fa-info-circle me-2"></i>
+                                <strong>Dica:</strong> O preço unitário será preenchido automaticamente com o preço de custo da marmita selecionada
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="d-flex justify-content-between">
+                        <a href="{{ url_for('compras') }}" class="btn btn-secondary">
+                            <i class="fas fa-arrow-left me-2"></i>
+                            Voltar
+                        </a>
+                        <button type="submit" class="btn btn-primary">
+                            <i class="fas fa-save me-2"></i>
+                            Registrar Compra
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+document.getElementById('produto_id').addEventListener('change', function() {
+    const option = this.options[this.selectedIndex];
+    const preco = option.getAttribute('data-preco');
+    
+    if (preco) {
+        document.getElementById('preco_unitario').value = preco;
+        calcularTotal();
+    }
+});
+
+document.getElementById('quantidade').addEventListener('input', calcularTotal);
+document.getElementById('preco_unitario').addEventListener('input', calcularTotal);
+
+function calcularTotal() {
+    const quantidade = parseFloat(document.getElementById('quantidade').value) || 0;
+    const preco = parseFloat(document.getElementById('preco_unitario').value) || 0;
+    const total = quantidade * preco;
+    
+    document.getElementById('total').value = `R$ ${total.toFixed(2)}`;
+}
+</script>
+{% endblock %} 

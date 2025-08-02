@@ -1,0 +1,86 @@
+{% extends "base.html" %}
+
+{% block title %}Produtos - Sistema de Gestão{% endblock %}
+
+{% block content %}
+<div class="row">
+    <div class="col-12 d-flex justify-content-between align-items-center mb-4">
+        <h2>
+            <i class="fas fa-utensils me-2"></i>
+            Produtos
+        </h2>
+        <a href="{{ url_for('adicionar_produto') }}" class="btn btn-primary">
+            <i class="fas fa-plus me-2"></i>
+            Adicionar Produto
+        </a>
+    </div>
+</div>
+
+<div class="card">
+    <div class="card-header">
+        <h5 class="mb-0">
+            <i class="fas fa-list me-2"></i>
+            Lista de Produtos
+        </h5>
+    </div>
+    <div class="card-body">
+        {% if produtos %}
+            <div class="table-responsive">
+                <table class="table table-hover">
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Nome</th>
+                            <th>Preço Custo</th>
+                            <th>Preço Venda</th>
+                            <th>Disponível</th>
+                            <th>Lucro Unit.</th>
+                            <th>Ações</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for produto in produtos %}
+                        <tr>
+                            <td>{{ produto.id }}</td>
+                            <td>{{ produto.nome }}</td>
+                            <td>R$ {{ "%.2f"|format(produto.preco_custo) }}</td>
+                            <td>R$ {{ "%.2f"|format(produto.preco_venda) }}</td>
+                            <td>
+                                {% if produto.quantidade_estoque < 10 %}
+                                    <span class="badge bg-danger">{{ produto.quantidade_estoque }}</span>
+                                {% elif produto.quantidade_estoque < 50 %}
+                                    <span class="badge bg-warning">{{ produto.quantidade_estoque }}</span>
+                                {% else %}
+                                    <span class="badge bg-success">{{ produto.quantidade_estoque }}</span>
+                                {% endif %}
+                            </td>
+                            <td>R$ {{ "%.2f"|format(produto.lucro_unitario) }}</td>
+                            <td>
+                                <a href="{{ url_for('editar_produto', id=produto.id) }}" class="btn btn-sm btn-warning">
+                                    <i class="fas fa-edit"></i>
+                                </a>
+                                <a href="{{ url_for('excluir_produto', id=produto.id) }}" 
+                                   class="btn btn-sm btn-danger"
+                                   onclick="return confirm('Tem certeza que deseja excluir este produto?')">
+                                    <i class="fas fa-trash"></i>
+                                </a>
+                            </td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        {% else %}
+            <div class="text-center py-5">
+                <i class="fas fa-utensils fa-3x text-muted mb-3"></i>
+                <h5 class="text-muted">Nenhum produto cadastrado</h5>
+                <p class="text-muted">Comece adicionando seu primeiro produto!</p>
+                <a href="{{ url_for('adicionar_produto') }}" class="btn btn-primary">
+                    <i class="fas fa-plus me-2"></i>
+                    Adicionar Produto
+                </a>
+            </div>
+        {% endif %}
+    </div>
+</div>
+{% endblock %} 

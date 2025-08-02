@@ -1,0 +1,193 @@
+{% extends "base.html" %}
+
+{% block title %}Relatórios - Sistema de Gestão{% endblock %}
+
+{% block content %}
+<div class="row">
+    <div class="col-12">
+        <h2 class="mb-4">
+            <i class="fas fa-chart-bar me-2"></i>
+            Relatórios
+        </h2>
+    </div>
+</div>
+
+<!-- Cards de Estatísticas -->
+<div class="row mb-4">
+    <div class="col-md-3">
+        <div class="stats-card">
+            <div class="d-flex justify-content-between">
+                <div>
+                    <h3 class="mb-0">{{ total_produtos }}</h3>
+                    <p class="mb-0">Total de Marmitas</p>
+                </div>
+                <div class="align-self-center">
+                    <i class="fas fa-utensils fa-2x"></i>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <div class="col-md-3">
+        <div class="stats-card">
+            <div class="d-flex justify-content-between">
+                <div>
+                    <h3 class="mb-0">R$ {{ "%.2f"|format(valor_estoque) }}</h3>
+                    <p class="mb-0">Valor em Estoque</p>
+                </div>
+                <div class="align-self-center">
+                    <i class="fas fa-warehouse fa-2x"></i>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <div class="col-md-3">
+        <div class="stats-card">
+            <div class="d-flex justify-content-between">
+                <div>
+                    <h3 class="mb-0">R$ {{ "%.2f"|format(total_vendas_mes) }}</h3>
+                    <p class="mb-0">Vendas do Mês</p>
+                </div>
+                <div class="align-self-center">
+                    <i class="fas fa-shopping-cart fa-2x"></i>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <div class="col-md-3">
+        <div class="stats-card">
+            <div class="d-flex justify-content-between">
+                <div>
+                    <h3 class="mb-0">R$ {{ "%.2f"|format(lucro_mes) }}</h3>
+                    <p class="mb-0">Lucro do Mês</p>
+                </div>
+                <div class="align-self-center">
+                    <i class="fas fa-chart-line fa-2x"></i>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Marmitas Mais Vendidas -->
+<div class="row">
+    <div class="col-md-6">
+        <div class="card">
+            <div class="card-header">
+                <h5 class="mb-0">
+                    <i class="fas fa-trophy me-2"></i>
+                    Marmitas Mais Vendidas
+                </h5>
+            </div>
+            <div class="card-body">
+                {% if produtos_vendidos %}
+                    <div class="table-responsive">
+                        <table class="table table-hover">
+                            <thead>
+                                <tr>
+                                    <th>Marmita</th>
+                                    <th>Quantidade Vendida</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                {% for produto in produtos_vendidos %}
+                                <tr>
+                                    <td>{{ produto.nome }}</td>
+                                    <td>
+                                        <span class="badge bg-success">{{ produto.total_vendido }}</span>
+                                    </td>
+                                </tr>
+                                {% endfor %}
+                            </tbody>
+                        </table>
+                    </div>
+                {% else %}
+                    <p class="text-muted text-center">Nenhuma venda registrada ainda!</p>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+    
+    <div class="col-md-6">
+        <div class="card">
+            <div class="card-header">
+                <h5 class="mb-0">
+                    <i class="fas fa-lightning-bolt me-2"></i>
+                    Ações Rápidas
+                </h5>
+            </div>
+            <div class="card-body">
+                <div class="d-grid gap-2">
+                    <a href="{{ url_for('adicionar_produto') }}" class="btn btn-primary">
+                        <i class="fas fa-plus me-2"></i>
+                        Adicionar Marmita
+                    </a>
+                    <a href="{{ url_for('adicionar_venda') }}" class="btn btn-success">
+                        <i class="fas fa-shopping-cart me-2"></i>
+                        Registrar Venda
+                    </a>
+                    <a href="{{ url_for('adicionar_compra') }}" class="btn btn-info">
+                        <i class="fas fa-truck me-2"></i>
+                        Registrar Compra
+                    </a>
+                    <a href="{{ url_for('produtos') }}" class="btn btn-warning">
+                        <i class="fas fa-utensils me-2"></i>
+                        Gerenciar Marmitas
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Gráfico de Vendas vs Lucro (se houver dados) -->
+{% if total_vendas_mes > 0 %}
+<div class="row mt-4">
+    <div class="col-12">
+        <div class="card">
+            <div class="card-header">
+                <h5 class="mb-0">
+                    <i class="fas fa-chart-area me-2"></i>
+                    Vendas vs Lucro do Mês
+                </h5>
+            </div>
+            <div class="card-body">
+                <canvas id="relatorioChart" width="400" height="200"></canvas>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+const ctx = document.getElementById('relatorioChart').getContext('2d');
+const relatorioChart = new Chart(ctx, {
+    type: 'doughnut',
+    data: {
+        labels: ['Vendas', 'Lucro'],
+        datasets: [{
+            data: [{{ total_vendas_mes }}, {{ lucro_mes }}],
+            backgroundColor: [
+                'rgba(102, 126, 234, 0.8)',
+                'rgba(118, 75, 162, 0.8)'
+            ],
+            borderColor: [
+                'rgba(102, 126, 234, 1)',
+                'rgba(118, 75, 162, 1)'
+            ],
+            borderWidth: 2
+        }]
+    },
+    options: {
+        responsive: true,
+        plugins: {
+            legend: {
+                position: 'bottom',
+            }
+        }
+    }
+});
+</script>
+{% endif %}
+{% endblock %} 

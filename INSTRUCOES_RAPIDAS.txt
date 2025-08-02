@@ -1,0 +1,28 @@
+🚀 SISTEMA MARMITARIA - INSTRUÇÕES RÁPIDAS
+
+PRIMEIRA VEZ:
+1. Instale o Python: https://www.python.org/downloads/ (marque "Add Python to PATH")
+2. Dê duplo clique em: instalar_sistema.bat
+3. Aguarde a instalação terminar
+4. O sistema abrirá automaticamente
+
+SE NÃO TEM PYTHON:
+1. Leia o arquivo: INSTALAR_PYTHON.md
+2. Siga as instruções passo a passo
+3. Depois volte aqui e continue
+
+PRÓXIMAS VEZES:
+1. Dê duplo clique em: executar_sistema.bat
+2. Abra o navegador em: http://localhost:5000
+
+IMPORTANTE:
+- Mantenha a janela do sistema aberta
+- Para parar: Ctrl+C na janela do sistema
+- Dados ficam salvos na pasta do projeto
+
+PROBLEMAS?
+- Verifique se o Python está instalado
+- Execute novamente o instalar_sistema.bat
+- Entre em contato para suporte
+
+📞 Suporte: [Seu contato aqui] 

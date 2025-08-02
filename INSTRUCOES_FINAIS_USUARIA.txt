@@ -1,0 +1,88 @@
+🎯 SISTEMA DE GESTÃO - INSTRUÇÕES FINAIS
+
+========================================
+
+📦 COMO USAR O SISTEMA:
+
+PRIMEIRA VEZ:
+1. Extraia o arquivo ZIP em uma pasta
+2. Dê duplo clique em: LEIA_PRIMEIRO.txt
+3. Siga as instruções passo a passo
+4. Execute: instalar_sistema.bat
+5. O sistema abrirá automaticamente
+
+PRÓXIMAS VEZES:
+1. Dê duplo clique em: executar_sistema.bat
+2. Abra o navegador em: http://localhost:5000
+3. Todos os seus dados estarão salvos!
+
+========================================
+
+💾 SEUS DADOS FICAM SALVOS:
+
+✅ O que é salvo automaticamente:
+- Produtos que você cadastrar
+- Vendas que você registrar
+- Compras que você fizer
+- Estoque atual
+- Relatórios e estatísticas
+
+✅ Onde ficam salvos:
+- Na pasta "instance" do sistema
+- Arquivo: marmitaria_web.db
+- Criado automaticamente
+
+========================================
+
+⚠️ CUIDADOS IMPORTANTES:
+
+❌ NÃO FAÇA:
+- Deletar a pasta "instance"
+- Mover arquivos individuais
+- Usar pastas diferentes
+
+✅ SEMPRE FAÇA:
+- Usar a mesma pasta do sistema
+- Fazer backup regular
+- Manter a pasta organizada
+
+========================================
+
+🔄 COMO FAZER BACKUP:
+
+1. Copie toda a pasta do sistema
+2. Cole em outro local (pendrive, nuvem, etc.)
+3. Faça isso regularmente
+4. Se der problema, use o backup
+
+========================================
+
+📞 SE PRECISAR DE AJUDA:
+
+1. Leia: SOLUCAO_PROBLEMAS.md
+2. Execute: verificar_python.bat
+3. Entre em contato para suporte
+
+========================================
+
+🎉 SISTEMA PRONTO PARA USAR!
+
+- Logo da sua empresa implementada
+- Interface moderna e fácil de usar
+- Dados salvos automaticamente
+- Relatórios completos
+- Controle total do seu negócio
+
+========================================
+
+💡 DICAS DE USO:
+
+- Comece cadastrando seus produtos
+- Registre vendas diariamente
+- Faça compras quando necessário
+- Acompanhe os relatórios
+- Mantenha o estoque atualizado
+
+========================================
+
+🚀 BOA SORTE COM SEU NEGÓCIO! 
